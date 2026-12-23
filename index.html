@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --green:#1565c0; --green-dark:#0f498a; --green-deep:#072241; --green-soft:#deeaf6; --brand-ink:#ffffff;
+  --brand:#1565c0; --brand-dark:#0f498a; --brand-deep:#072241; --brand-soft:#deeaf6; --brand-ink:#ffffff;
   --bg:#e9eef4; --panel:#ffffff; --panel2:#f2f6fa; --ink:#16202b; --muted:#5a6b7a;
   --line:#d3dde6; --danger:#c62828; --danger-soft:#fdecec; --shadow:0 10px 30px rgba(7,34,65,.10);
   --poster-bg:#eaeae8; --poster-ink:#1b1b1b;
@@ -22,12 +22,13 @@
   :root{--bg:#0d141c;--panel:#16202b;--panel2:#1c2a38;--ink:#eef4fa;--muted:#a5b6c4;--line:#2a3c4c;--danger-soft:#3a1717;--shadow:0 10px 30px rgba(0,0,0,.35)}
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);
   padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 0px)}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:40px}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--green) 55%,transparent);outline-offset:2px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 55%,transparent);outline-offset:2px}
 svg.ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
 svg.ic path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
@@ -36,25 +37,34 @@ svg.ic path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;
   padding:10px 16px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
-.brand .chip{background:var(--green);color:var(--brand-ink);font-weight:800;letter-spacing:.06em;
+.brand .chip{background:var(--brand);color:var(--brand-ink);font-weight:800;letter-spacing:.06em;
   padding:7px 14px;border-radius:8px;font-size:15px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 .brand .sub{font-size:13px;color:var(--muted);line-height:1.25}
 .brand .sub b{color:var(--ink);font-size:14px;display:block}
 .saved{font-size:12px;color:var(--muted);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);
   background:var(--panel);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px;text-decoration:none}
-.btn:hover{border-color:var(--green-dark)}
-.btn.primary{background:var(--green);border-color:var(--green);color:var(--brand-ink)}
+.btn:hover{border-color:var(--brand-dark)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .btn.primary:hover{filter:brightness(1.07)}
-.btn.dark{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.btn.dark{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
 .btn.danger{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
 .btn.small{min-height:36px;padding:6px 10px;font-size:13px;border-radius:8px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;
   border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:0}
-.icon-btn:hover{border-color:var(--green-dark)}
+.icon-btn:hover{border-color:var(--brand-dark)}
 .icon-btn.danger{color:var(--danger)}
 .icon-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---------- aviso de exemplo ---------- */
+.example-banner{max-width:1700px;margin:14px auto 0;padding:0 16px}
+.example-banner-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  background:var(--brand-soft);border:1.5px solid color-mix(in srgb,var(--brand) 45%,transparent);
+  border-radius:12px;padding:10px 14px}
+.example-banner p{margin:0;flex:1 1 320px;font-size:13.5px;line-height:1.45}
+.example-banner-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.example-banner .icon-btn{font-size:18px;line-height:1}
 
 /* ---------- layout ---------- */
 .layout{display:grid;grid-template-columns:292px minmax(340px,470px) minmax(340px,1fr);gap:16px;
@@ -76,17 +86,17 @@ svg.ic path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;
 .company-head .who{min-width:0}
 .company-head .who b{display:block;font-size:15.5px;overflow-wrap:anywhere;line-height:1.25}
 .company-head .who span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35}
-.color-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--green);vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.18)}
+.color-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--brand);vertical-align:-1px;margin-right:5px;border:1px solid rgba(0,0,0,.18)}
 .profile-row{display:flex;gap:8px}
 .profile-row select{flex:1;min-width:0}
 select,input[type=text],input[type=date],input[type=number]{border:1.5px solid var(--line);border-radius:10px;
   background:var(--panel2);padding:10px 12px;font-size:15px;line-height:1.4;min-height:44px}
-select:focus,input:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
+select:focus,input:focus,textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
 
 /* ---------- lista de vagas ---------- */
 .job-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
 .job-item{display:flex;gap:8px;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2)}
-.job-item.active{border-color:var(--green);background:var(--green-soft)}
+.job-item.active{border-color:var(--brand);background:var(--brand-soft)}
 .job-item.off .job-main b{color:var(--muted)}
 .job-main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px;min-height:40px}
 .job-main b{display:block;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
@@ -112,20 +122,24 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .template-row{display:flex;gap:8px}
 .template-row select{flex:1;min-width:0}
-.benefits-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.benefit-check{display:flex;gap:9px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;
-  padding:9px 10px;cursor:pointer;background:var(--panel2);font-size:13px;line-height:1.35;min-height:44px}
-.benefit-check:has(input:checked){border-color:var(--green);background:var(--green-soft)}
-.benefit-check input{width:19px;height:19px;margin:1px 0 0;accent-color:var(--green-dark);flex:none}
-.benefit-check .bic{color:var(--green-dark);font-size:17px;margin-top:1px}
-.custom-row{display:flex;gap:8px;margin-top:8px}
-.custom-row input{flex:1;min-width:0}
-.custom-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.custom-list li{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);border:1px solid var(--green);
-  border-radius:999px;padding:4px 6px 4px 12px;font-size:13px}
-.custom-list button{width:28px;height:28px;min-height:28px;border:0;border-radius:50%;background:transparent;font-size:15px;line-height:1}
+.benefits-grid{display:flex;flex-direction:column;gap:8px}
+.benefit-hint{font-size:12.5px;color:var(--muted);margin:-2px 0 10px;line-height:1.45}
+.benefit-item{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:10px;
+  padding:5px 7px 5px 11px;background:var(--panel2);min-height:46px}
+.benefit-item:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.benefit-item.editing{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:1px}
+.benefit-check{display:flex;gap:9px;align-items:center;flex:1;min-width:0;cursor:pointer;
+  font-size:13.5px;line-height:1.35;padding:6px 0}
+.benefit-check input{width:19px;height:19px;margin:0;accent-color:var(--brand-dark);flex:none}
+.benefit-check .bic{color:var(--brand-dark);font-size:17px;flex:none}
+.benefit-check span:last-child{overflow-wrap:anywhere}
+.benefit-ops{display:flex;gap:4px;flex:none}
+.benefit-ops .icon-btn{width:33px;height:33px;min-height:33px}
+.benefits-empty{font-size:13px;color:var(--muted);margin:0}
+.custom-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.custom-row input{flex:1 1 170px;min-width:0}
 .switch-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
-.switch-row input{width:20px;height:20px;accent-color:var(--green-dark);flex:none}
+.switch-row input{width:20px;height:20px;accent-color:var(--brand-dark);flex:none}
 .switch-row small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .editor-ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .empty-state{text-align:center;padding:28px 12px;color:var(--muted)}
@@ -134,23 +148,23 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 /* ---------- prévia / cartaz ---------- */
 .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px;box-shadow:var(--shadow)}
 .seg button{flex:1;min-width:0;border:0;background:transparent;border-radius:9px;font-weight:700;font-size:14px;padding:9px 6px;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--green);color:var(--brand-ink)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
 .poster-wrap{container-type:inline-size;max-width:640px;margin:0 auto;width:100%;min-width:0}
 .poster{background:var(--poster-bg);color:var(--poster-ink);border-radius:6px;box-shadow:0 18px 44px rgba(0,0,0,.22);
   aspect-ratio:1600/2268;padding:4.8cqw 6cqw 4.2cqw;display:flex;flex-direction:column;overflow:hidden;
   font-size:calc(2.78cqw * var(--scale,1));line-height:1.36;position:relative}
 .poster .company-logo{position:absolute;top:3.4cqw;right:3cqw;width:17cqw;height:9.5cqw;object-fit:contain;object-position:right top}
-.poster .top-badge{align-self:center;background:var(--green);color:var(--brand-ink);font-weight:700;letter-spacing:.05em;
+.poster .top-badge{align-self:center;background:var(--brand);color:var(--brand-ink);font-weight:700;letter-spacing:.05em;
   font-size:1.5em;padding:.34em 1.15em;border-radius:.42em;line-height:1.15;text-align:center;max-width:70%}
 .poster:has(.company-logo) .top-badge{max-width:56%}
 .poster h3.cargo{text-align:center;font-size:1.78em;font-weight:500;margin:.55em 0 .3em;line-height:1.18;overflow-wrap:anywhere}
 .poster .meta{display:flex;flex-wrap:wrap;gap:.35em;justify-content:center;margin:0 0 .75em}
-.poster .meta span{background:#fff;border:1.5px solid color-mix(in srgb,var(--green) 55%,#bbb);color:var(--green-deep);
+.poster .meta span{background:#fff;border:1.5px solid color-mix(in srgb,var(--brand) 55%,#bbb);color:var(--brand-deep);
   font-weight:700;font-size:.78em;padding:.24em .75em;border-radius:999px;line-height:1.3}
-.poster .horario{font-size:1.02em;margin:0 0 .7em;line-height:1.4}
-.poster .horario b{color:var(--green-dark);font-weight:700;letter-spacing:.04em;margin-right:.45em}
-.poster .descricao{margin:0 0 .8em}
-.poster .sec-badge{display:inline-block;background:var(--green);color:var(--brand-ink);font-weight:600;letter-spacing:.05em;
+.poster .horario{font-size:1.02em;margin:0 0 .7em;line-height:1.4;overflow-wrap:anywhere}
+.poster .horario b{color:var(--brand-dark);font-weight:700;letter-spacing:.04em;margin-right:.45em}
+.poster .descricao{margin:0 0 .8em;overflow-wrap:anywhere}
+.poster .sec-badge{display:inline-block;background:var(--brand);color:var(--brand-ink);font-weight:600;letter-spacing:.05em;
   font-size:.92em;padding:.22em .95em;border-radius:.38em;margin:0 0 .45em;line-height:1.25}
 .poster .sec-badge.center{align-self:center;margin-top:.2em}
 .poster ul.bullets{list-style:none;margin:0 0 .8em;padding:0}
@@ -159,7 +173,7 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .poster .benefits{display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.6em;margin-bottom:.4em}
 .poster .benefits ul{list-style:none;margin:0;padding:0}
 .poster .benefits li{display:flex;gap:.55em;align-items:flex-start;margin-bottom:.5em;font-size:.82em;line-height:1.3;overflow-wrap:anywhere}
-.poster .benefits .bic{color:var(--green-dark);font-size:1.55em;line-height:1;margin-top:-.08em}
+.poster .benefits .bic{color:var(--brand-dark);font-size:1.55em;line-height:1;margin-top:-.08em}
 .poster .foot{margin-top:auto;padding-top:.7em}
 .poster .slogan{display:flex;align-items:center;gap:.8em;font-size:.8em;white-space:nowrap;margin-bottom:.85em}
 .poster .slogan span{overflow:hidden;text-overflow:ellipsis}
@@ -169,7 +183,7 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .poster .contact div{display:flex;gap:.5em;align-items:flex-start;overflow-wrap:anywhere}
 .poster .contact .ic{margin-top:.18em}
 .poster .pcd{text-align:right;flex:none}
-.poster .pcd .pcd-badge{display:inline-block;background:var(--green);color:var(--brand-ink);font-weight:700;font-size:.62em;
+.poster .pcd .pcd-badge{display:inline-block;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.62em;
   letter-spacing:.03em;padding:.32em .8em;border-radius:.5em;line-height:1.25}
 .poster .pcd .a11y{display:flex;gap:.35em;justify-content:flex-end;margin-top:.45em;color:#333}
 .poster .pcd .a11y .ic{width:1.7em;height:1.7em;border:1.6px solid #333;border-radius:.28em;padding:.14em}
@@ -179,19 +193,19 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .poster.info h3.cargo{margin-bottom:.18em;font-weight:700}
 .poster .info-sub{text-align:center;margin:0 0 1em;color:#3d4c5c;font-size:.98em}
 .poster .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85em;margin-bottom:1em}
-.poster .info-card{background:#fff;border-radius:.7em;padding:.95em 1em 1em;box-shadow:0 2px 8px rgba(0,0,0,.07);border-top:.32em solid var(--green)}
+.poster .info-card{background:#fff;border-radius:.7em;padding:.95em 1em 1em;box-shadow:0 2px 8px rgba(0,0,0,.07);border-top:.32em solid var(--brand)}
 .poster .info-card h4{margin:0 0 .3em;font-size:1.14em;line-height:1.22;overflow-wrap:anywhere}
-.poster .info-card .when{color:var(--green-dark);font-weight:700;font-size:.82em;margin:0 0 .35em;line-height:1.35}
+.poster .info-card .when{color:var(--brand-dark);font-weight:700;font-size:.82em;margin:0 0 .35em;line-height:1.35}
 .poster .info-card .meta-line{font-size:.78em;color:#46586a;margin:0 0 .6em;line-height:1.4;font-weight:600}
 .poster .info-card .req-label{font-size:.68em;font-weight:800;letter-spacing:.09em;color:#77879a;margin:0 0 .35em}
 .poster .info-card ul{list-style:none;margin:0;padding:0;font-size:.84em;line-height:1.38}
 .poster .info-card li{position:relative;padding-left:1em;margin-bottom:.28em;overflow-wrap:anywhere}
-.poster .info-card li::before{content:"•";position:absolute;left:.1em;color:var(--green-dark);font-weight:800}
-.poster .info-benefits{background:var(--green-deep);color:#fff;border-radius:.8em;padding:1em 1.1em;margin-bottom:.4em}
+.poster .info-card li::before{content:"•";position:absolute;left:.1em;color:var(--brand-dark);font-weight:800}
+.poster .info-benefits{background:var(--brand-deep);color:#fff;border-radius:.8em;padding:1em 1.1em;margin-bottom:.4em}
 .poster .info-benefits h4{margin:0 0 .7em;font-size:1em;letter-spacing:.06em}
 .poster .info-benefits .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65em 1em}
 .poster .info-benefits .item{display:flex;gap:.5em;align-items:flex-start;font-size:.76em;line-height:1.3}
-.poster .info-benefits .bic{color:var(--green);font-size:1.5em;line-height:1}
+.poster .info-benefits .bic{color:var(--brand);font-size:1.5em;line-height:1}
 .preview-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .preview-actions .btn{flex:1 1 150px;max-width:230px;padding:12px 14px;font-size:15px}
 .preview-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
@@ -202,7 +216,7 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
   padding:12px 16px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:120;
   max-width:min(92vw,520px);text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{background:var(--green);border:0;border-radius:8px;font-weight:800;padding:6px 12px;margin-left:10px;min-height:34px;color:var(--brand-ink)}
+.toast button{background:var(--brand);border:0;border-radius:8px;font-weight:800;padding:6px 12px;margin-left:10px;min-height:34px;color:var(--brand-ink)}
 .modal-back{position:fixed;inset:0;background:rgba(6,22,40,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
 .modal-back.open{display:flex}
 .modal{background:var(--panel);border-radius:16px;padding:22px;max-width:420px;width:100%;box-shadow:var(--shadow);
@@ -227,14 +241,9 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatch{width:38px;height:38px;min-height:38px;border-radius:50%;border:2px solid rgba(0,0,0,.15);padding:0}
 .swatch[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
-.welcome-back{z-index:110}
-.welcome .hero-badge{display:inline-block;background:var(--green);color:var(--brand-ink);font-weight:800;letter-spacing:.06em;
-  padding:8px 16px;border-radius:9px;font-size:16px;margin-bottom:14px}
-.welcome .choices{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-.welcome .choices .btn{padding:13px 14px;font-size:15px}
-.welcome .or{text-align:center;color:var(--muted);font-size:12.5px;margin:4px 0}
 .mobile-bar{display:none}
 
+@media (max-width:1500px){.saved{display:none}}
 @media (max-width:1240px){
   .layout{grid-template-columns:minmax(330px,440px) minmax(330px,1fr)}
   .stack{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.4fr;align-items:start}
@@ -242,6 +251,7 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 }
 @media (max-width:820px){
   .layout{grid-template-columns:minmax(0,1fr);padding:12px 12px 150px;gap:12px}
+  .example-banner{padding:0 12px;margin-top:12px}
   .stack{display:flex;grid-column:auto}
   .preview-panel{position:static;order:-1}
   .job-list{max-height:none;overflow:visible}
@@ -251,7 +261,6 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
   .toolbar{padding:8px 12px;gap:8px}
   .toolbar .btn{padding:9px 12px}
   .saved{display:none}
-  .benefits-grid{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr 1fr}
   .poster .company-logo{width:20cqw}
   #btnHelpTop{display:none}
@@ -277,6 +286,17 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
   <button class="btn primary" id="btnExportAllTop" type="button"></button>
   <button class="btn" id="btnHelpTop" type="button" aria-label="Ajuda"></button>
 </header>
+
+<div class="example-banner" id="exampleBanner" hidden>
+  <div class="example-banner-inner">
+    <p><b>Dados de exemplo.</b> A empresa, as duas vagas e os benefícios abaixo são só um modelo — edite com os dados reais da sua empresa.</p>
+    <div class="example-banner-actions">
+      <button class="btn small" id="btnBannerClear" type="button">Limpar tudo</button>
+      <button class="btn small" id="btnBannerRestore" type="button">Restaurar exemplo</button>
+      <button class="icon-btn" id="btnBannerDismiss" type="button" aria-label="Fechar aviso de exemplo" title="Fechar aviso">×</button>
+    </div>
+  </div>
+</div>
 
 <main class="layout">
   <div class="stack">
@@ -305,14 +325,14 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
       <div class="list-actions">
         <button class="btn small" id="btnNew" type="button"></button>
         <button class="btn small" id="btnDuplicate" type="button"></button>
-        <button class="btn small" id="btnExample" type="button"></button>
-        <button class="btn small" id="btnZero" type="button"></button>
+        <button class="btn small" id="btnRestoreExample" type="button"></button>
+        <button class="btn small" id="btnClearAll" type="button"></button>
         <button class="btn small wide" id="btnExportAll" type="button"></button>
       </div>
       <details class="box">
         <summary>Backup e compartilhar modelo (JSON)</summary>
         <div class="inner">
-          <p>Empresa, logo e vagas ficam salvas só neste aparelho. Exporte um JSON para guardar, levar para outro computador ou compartilhar o modelo com outra empresa. Importar cria uma nova empresa aqui, sem apagar as suas.</p>
+          <p>Empresa, logo, vagas e benefícios cadastrados ficam salvos só neste aparelho. Exporte um JSON para guardar, levar para outro computador ou compartilhar o modelo com outra empresa. Importar cria uma nova empresa aqui, sem apagar as suas.</p>
           <button class="btn small" id="btnBackup" type="button"></button>
           <button class="btn small" id="btnImport" type="button"></button>
           <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -410,12 +430,13 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
         </div>
         <div class="field">
           <label>Benefícios</label>
+          <p class="benefit-hint">Marque os benefícios desta vaga. Cadastre novos, renomeie ou exclua — eles ficam salvos e disponíveis para todas as vagas desta empresa.</p>
           <div class="benefits-grid" id="benefitsGrid"></div>
           <div class="custom-row">
-            <input type="text" id="customBenefit" placeholder="Benefício personalizado…" aria-label="Benefício personalizado">
-            <button class="btn small" id="btnAddBenefit" type="button">Adicionar</button>
+            <input type="text" id="newBenefit" maxlength="60" placeholder="Novo benefício, ex.: Cesta básica" aria-label="Nome do novo benefício">
+            <button class="btn small" id="btnAddBenefit" type="button">Cadastrar benefício</button>
+            <button class="btn small" id="btnCancelBenefitEdit" type="button" hidden>Cancelar</button>
           </div>
-          <ul class="custom-list" id="customList"></ul>
         </div>
         <label class="switch-row">
           <input type="checkbox" id="fPcd">
@@ -433,10 +454,10 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
     </div>
     <div class="empty-state" id="editorEmpty" hidden>
       <b>Nenhuma vaga cadastrada</b>
-      Crie uma vaga em branco, use um modelo pronto ou carregue o exemplo.
+      Crie uma vaga em branco, use um modelo pronto ou restaure o exemplo.
       <div class="editor-ops" style="justify-content:center">
         <button class="btn primary" id="btnNewEmpty" type="button">Nova vaga em branco</button>
-        <button class="btn" id="btnExampleEmpty" type="button">Carregar exemplo</button>
+        <button class="btn" id="btnRestoreEmpty" type="button">Restaurar exemplo</button>
       </div>
     </div>
   </section>
@@ -470,25 +491,6 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- boas-vindas (primeira abertura) -->
-<div class="modal-back welcome-back" id="welcomeBack">
-  <div class="modal welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-    <span class="hero-badge">GERADOR DE VAGAS</span>
-    <h3 id="welcomeTitle">Cartazes de vagas da sua empresa</h3>
-    <p>Cadastre sua empresa, descreva o que cada candidato precisa ter e baixe cartazes prontos para WhatsApp, Instagram ou impressão. Grátis, sem cadastro e sem servidor — tudo fica salvo só neste aparelho.</p>
-    <div class="field" style="margin:0">
-      <label for="welcomeName">Nome da sua empresa</label>
-      <input type="text" id="welcomeName" placeholder="Ex.: Padaria do Bairro" autocomplete="organization">
-    </div>
-    <div class="choices">
-      <button class="btn primary" id="btnWelcomeStart" type="button">Começar com minha empresa</button>
-      <div class="or">ou</div>
-      <button class="btn" id="btnWelcomeExample" type="button">Carregar exemplo (empresa fictícia)</button>
-      <button class="btn" id="btnWelcomeZero" type="button">Começar do zero, sem cadastrar agora</button>
-    </div>
-  </div>
-</div>
-
 <!-- minha empresa -->
 <div class="modal-back" id="companyBack">
   <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="companyModalTitle">
@@ -506,11 +508,11 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
     <div class="row2">
       <div class="field">
         <label for="coName">Nome da empresa</label>
-        <input type="text" id="coName" placeholder="Ex.: Padaria do Bairro" autocomplete="organization">
+        <input type="text" id="coName" placeholder="Ex.: Minha Empresa" autocomplete="organization">
       </div>
       <div class="field">
         <label for="coCity">Cidade / UF</label>
-        <input type="text" id="coCity" placeholder="Ex.: São Paulo/SP">
+        <input type="text" id="coCity" placeholder="Ex.: Sua cidade/UF">
       </div>
     </div>
     <div class="field">
@@ -524,9 +526,9 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
         <div class="acts">
           <button class="btn small" id="btnLogoUpload" type="button">Enviar logo</button>
           <button class="btn small danger" id="btnLogoRemove" type="button">Remover logo</button>
-          <p class="note">PNG, JPG ou SVG. Aparece no topo do cartaz e no PNG baixado. Logo com fundo transparente fica melhor.</p>
+          <p class="note">PNG, JPG, WebP ou SVG. Aparece no topo do cartaz e no PNG baixado. Logo com fundo transparente fica melhor.</p>
         </div>
-        <input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg" hidden>
+        <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml,.png,.jpg,.jpeg,.webp,.svg" hidden>
       </div>
     </div>
     <div class="field">
@@ -539,21 +541,21 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
     <div class="row2">
       <div class="field">
         <label for="coWhats">WhatsApp (currículos)</label>
-        <input type="text" id="coWhats" placeholder="Ex.: (43) 9 9999-9999" autocomplete="tel">
+        <input type="text" id="coWhats" placeholder="Ex.: (00) 00000-0000" autocomplete="tel">
       </div>
       <div class="field">
         <label for="coEmail">E-mail</label>
-        <input type="text" id="coEmail" placeholder="Ex.: rh@suaempresa.com.br" autocomplete="email">
+        <input type="text" id="coEmail" placeholder="Ex.: contato@minhaempresa.com.br" autocomplete="email">
       </div>
     </div>
     <div class="row2">
       <div class="field">
         <label for="coSite">Site <span class="tip">(opcional)</span></label>
-        <input type="text" id="coSite" placeholder="Ex.: www.suaempresa.com.br">
+        <input type="text" id="coSite" placeholder="Ex.: www.minhaempresa.com.br">
       </div>
       <div class="field">
         <label for="coAddress">Endereço</label>
-        <input type="text" id="coAddress" placeholder="Ex.: Rua das Flores, 123" autocomplete="street-address">
+        <input type="text" id="coAddress" placeholder="Ex.: Rua Exemplo, 123 — Centro" autocomplete="street-address">
       </div>
     </div>
     <div class="row">
@@ -568,10 +570,12 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
     <h3 id="helpTitle">Como usar</h3>
     <ol>
       <li><b>Cadastre sua empresa</b> em “Minha empresa”: nome, logo, cor, WhatsApp, e-mail e endereço. Dá para salvar várias empresas e trocar entre elas.</li>
-      <li><b>Crie as vagas</b>: cargo, área, quantidade, horário, contrato, salário (se quiser mostrar), requisitos, atividades, diferenciais e benefícios. Sem ideia do que escrever? Use um <b>modelo pronto</b> e ajuste.</li>
+      <li><b>Crie as vagas</b>: cargo, área, quantidade, horário, contrato, salário (se quiser mostrar), requisitos, atividades, diferenciais e benefícios — dá para <b>cadastrar novos benefícios</b> (criar, renomear e excluir) e eles ficam disponíveis para todas as vagas. Sem ideia do que escrever? Use um <b>modelo pronto</b> e ajuste.</li>
       <li><b>Confira a prévia</b>: cartaz de cada vaga ou o informativo único com todas as vagas ativas.</li>
       <li><b>Compartilhe</b>: baixe o PNG em alta resolução, exporte todas de uma vez ou copie o texto pronto para colar no WhatsApp.</li>
     </ol>
+    <h4>Dados de exemplo</h4>
+    <p>Ao abrir pela primeira vez, o gerador já vem com um exemplo simples: empresa “Minha Empresa”, as vagas de Vendedor(a) e Auxiliar Administrativo e benefícios como vale-alimentação e cesta básica. Edite tudo com os dados reais, use <b>Limpar tudo / começar do zero</b> para apagar o exemplo ou <b>Restaurar exemplo</b> para voltar a ele.</p>
     <h4>Seus dados</h4>
     <p>Não há servidor nem cadastro: empresa, logo e vagas ficam salvos apenas neste aparelho, no navegador. Para guardar uma cópia ou levar para outro computador, use <b>Backup e compartilhar modelo (JSON)</b> — exporte aqui e importe no outro aparelho. Limpar os dados do navegador apaga o que está salvo, então exporte o backup de vez em quando.</p>
     <h4>Publicar no GitHub (grátis)</h4>
@@ -615,6 +619,8 @@ var ICONS = {
   dumbbell:"M6.8 6.5v11M3.8 9.2v5.6M17.2 6.5v11M20.2 9.2v5.6M6.8 12h10.4",
   pulse:"M3 12h4l2.4-6.2 4.2 12.4L16.2 12H21",
   star:"M12 3.2l1.9 5.3 5.6.2-4.4 3.5 1.5 5.4L12 14.4l-4.6 3.2 1.5-5.4-4.4-3.5 5.6-.2L12 3.2Z",
+  basket:"M4.5 10h15l-1.6 9.5H6.1L4.5 10ZM8.5 10l3-6.2M15.5 10l-3-6.2M9.2 14v3M12 14v3M14.8 14v3",
+  pencil:"M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14.5 6.5l3 3",
   bus:"M4 16.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2ZM4 11h16M7.5 21v-2.5M16.5 21v-2.5M7.8 14.8h.01M16.2 14.8h.01",
   home:"M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5",
   calendar:"M5 5.5h14V20H5v-14.5ZM5 9.5h14M8.5 3.5v4M15.5 3.5v4M9 14.5l2 2 4-4",
@@ -665,7 +671,7 @@ function safeId(id,prefix){
 /* ================= cor da empresa ================= */
 function hexToRgb(hex){
   var m=/^#?([0-9a-f]{6})$/i.exec(String(hex||"").trim());
-  if(!m) return {r:0,g:200,b:83};
+  if(!m) return {r:21,g:101,b:192};
   var n=parseInt(m[1],16);
   return {r:(n>>16)&255, g:(n>>8)&255, b:n&255};
 }
@@ -678,26 +684,35 @@ function inkOn(hex){
 }
 var COLOR_PRESETS=["#1565c0","#00a651","#00838f","#6a1b9a","#ad1457","#c62828","#e65100","#f9a825","#263238","#4e342e"];
 
-/* ================= benefícios (catálogo genérico) ================= */
-var BENEFITS = [
-  {id:"alimentacao",icon:"card",    side:"L",label:"Vale-alimentação / refeição",short:"Vale-alimentação"},
-  {id:"transporte", icon:"bus",     side:"L",label:"Vale-transporte",short:"Vale-transporte"},
-  {id:"saude",      icon:"heart",   side:"L",label:"Plano de saúde",short:"Plano de saúde"},
-  {id:"odonto",     icon:"pulse",   side:"L",label:"Plano odontológico",short:"Plano odontológico"},
-  {id:"seguro",     icon:"shield",  side:"L",label:"Seguro de vida",short:"Seguro de vida"},
-  {id:"descanso",   icon:"sofa",    side:"L",label:"Área de descanso",short:"Área de descanso"},
-  {id:"biblioteca", icon:"book",    side:"L",label:"Biblioteca interna",short:"Biblioteca interna"},
-  {id:"formacao",   icon:"cap",     side:"R",label:"Programa de formação interna",short:"Formação interna"},
-  {id:"educacao",   icon:"book",    side:"R",label:"Auxílio educação / bolsas",short:"Auxílio educação"},
-  {id:"premio",     icon:"chart",   side:"R",label:"Prêmio de produtividade / PLR",short:"Prêmio / PLR"},
-  {id:"convenios",  icon:"tag",     side:"R",label:"Convênios e descontos",short:"Convênios e descontos"},
-  {id:"bemestar",   icon:"dumbbell",side:"R",label:"Academia e bem-estar",short:"Academia e bem-estar"},
-  {id:"homeoffice", icon:"home",    side:"R",label:"Auxílio home office",short:"Auxílio home office"},
-  {id:"dayoff",     icon:"calendar",side:"R",label:"Day off no aniversário",short:"Day off de aniversário"},
-  {id:"esporte",    icon:"ball",    side:"R",label:"Esporte e lazer interno",short:"Esporte e lazer"}
+/* ================= benefícios: catálogo editável por empresa ================= */
+var DEFAULT_BENEFITS = [
+  {id:"vale-alimentacao",icon:"card",    label:"Vale-alimentação"},
+  {id:"cesta-basica",    icon:"basket",  label:"Cesta básica"},
+  {id:"vale-transporte", icon:"bus",     label:"Vale-transporte"},
+  {id:"plano-saude",     icon:"heart",   label:"Plano de saúde"},
+  {id:"plano-odonto",    icon:"pulse",   label:"Plano odontológico"},
+  {id:"seguro-vida",     icon:"shield",  label:"Seguro de vida"},
+  {id:"day-off",         icon:"calendar",label:"Day off no aniversário"},
+  {id:"auxilio-educacao",icon:"cap",     label:"Auxílio-educação"}
 ];
-var BENEFIT_IDS={}; BENEFITS.forEach(function(b){BENEFIT_IDS[b.id]=1;});
-var BENEFITS_PADRAO=["alimentacao","transporte","saude","seguro"];
+function defaultBenefitCatalog(){
+  return DEFAULT_BENEFITS.map(function(b){return {id:b.id,icon:b.icon,label:b.label};});
+}
+var BENEFITS_PADRAO=["vale-alimentacao","vale-transporte"];
+/* ids de versões antigas / backups antigos -> catálogo atual */
+var OLD_BENEFIT_MAP={alimentacao:"vale-alimentacao",transporte:"vale-transporte",
+  saude:"plano-saude",odonto:"plano-odonto",seguro:"seguro-vida",
+  educacao:"auxilio-educacao",dayoff:"day-off"};
+var OLD_BENEFIT_LABELS={
+  descanso:{icon:"sofa",label:"Área de descanso"},
+  biblioteca:{icon:"book",label:"Biblioteca interna"},
+  formacao:{icon:"cap",label:"Programa de formação interna"},
+  premio:{icon:"chart",label:"Prêmio de produtividade / PLR"},
+  convenios:{icon:"tag",label:"Convênios e descontos"},
+  bemestar:{icon:"dumbbell",label:"Academia e bem-estar"},
+  homeoffice:{icon:"home",label:"Auxílio home office"},
+  esporte:{icon:"ball",label:"Esporte e lazer interno"}
+};
 
 /* ================= modelos prontos de vaga ================= */
 var TEMPLATES = [
@@ -740,7 +755,9 @@ function blankCompany(name){
 }
 function mkJob(o){
   o=o||{};
-  var benefits=(o.benefits||[]).filter(function(id){return BENEFIT_IDS[id];});
+  var benefits=(o.benefits||[]).filter(function(id,i,arr){
+    return typeof id==="string" && arr.indexOf(id)===i;
+  });
   var custom=(o.custom||[]).slice();
   return {
     id:safeId(o.id,"v"), cargo:o.cargo||"", area:o.area||"",
@@ -757,69 +774,57 @@ function mkJob(o){
 function blankJob(){
   return mkJob({benefits:BENEFITS_PADRAO.slice()});
 }
-function mkProfile(label, company, jobs){
+function mkProfile(label, company, jobs, benefitCatalog, isExample){
   jobs=(jobs&&jobs.length?jobs:[blankJob()]).map(function(j){return mkJob(j);});
   return {id:uid("p"), label:label||(company&&company.name)||"Nova empresa",
-    company:Object.assign(blankCompany(),company||{}), jobs:jobs, selectedId:jobs[0].id};
+    company:Object.assign(blankCompany(),company||{}), jobs:jobs, selectedId:jobs[0].id,
+    benefitCatalog:Array.isArray(benefitCatalog)?benefitCatalog:defaultBenefitCatalog(),
+    isExample:isExample===true};
 }
 
-/* exemplo carregável: empresa fictícia, só para mostrar como fica */
+/* exemplo padrão: simples, genérico e editável — só duas vagas */
 function exampleProfile(){
-  var logoSvg='<svg xmlns="http://www.w3.org/2000/svg" width="340" height="110" viewBox="0 0 340 110">'
-    +'<rect x="2" y="14" width="82" height="82" rx="18" fill="#1565c0"/>'
-    +'<text x="43" y="70" font-family="Arial,sans-serif" font-size="38" font-weight="bold" fill="#ffffff" text-anchor="middle">TV</text>'
-    +'<text x="100" y="58" font-family="Arial,sans-serif" font-size="37" font-weight="bold" fill="#0d3a6b">TechVale</text>'
-    +'<text x="102" y="86" font-family="Arial,sans-serif" font-size="17" letter-spacing="6" fill="#5a7a99">SOLUÇÕES</text></svg>';
   var jobs=[
-    mkJob({cargo:"Analista de Suporte Técnico",area:"Tecnologia",quantidade:2,modelo:"Híbrido",
-      horario:"Segunda a sexta, das 8h às 18h (2 dias de home office)",
-      salarioModo:"faixa", salario:"R$ 3.500 a R$ 4.500",
-      descricao:"Buscamos profissional paciente e organizado para apoiar nossos clientes e manter a operação rodando sem interrupções.",
-      requisitos:"Ensino superior completo ou cursando em área de tecnologia\nExperiência com suporte a usuários\nConhecimento de redes e sistemas operacionais\nBoa comunicação, escrita e verbal",
-      atividades:"Atender chamados de suporte presencial e remoto\nInstalar e configurar equipamentos e programas\nRegistrar atendimentos e acompanhar prazos\nApoiar a equipe em projetos de melhoria",
-      diferenciais:"Certificações na área\nInglês intermediário",
-      benefits:["alimentacao","transporte","saude","homeoffice","formacao","dayoff"],
-      custom:["Vale-cultura"]}),
-    mkJob({cargo:"Vendedor(a)",area:"Comercial",modelo:"Presencial",
+    mkJob({cargo:"Vendedor(a)",area:"Comercial",quantidade:1,modelo:"Presencial",contrato:"CLT",
       horario:"Segunda a sábado, horário comercial", salarioModo:"combinar",
-      descricao:"Buscamos pessoa comunicativa, com vontade de vender e de atender bem o cliente.",
-      requisitos:"Ensino médio completo\nBoa comunicação e simpatia no atendimento\nOrganização e responsabilidade\nExperiência com vendas será um diferencial",
-      atividades:"Atender clientes na loja e pelo WhatsApp\nApresentar produtos e fechar vendas\nOrganizar vitrine e prateleiras\nAcompanhar metas e resultados do mês",
+      descricao:"Buscamos pessoa comunicativa e proativa, que goste de atender clientes e de trabalhar com metas.",
+      requisitos:"Ensino médio completo\nBoa comunicação e facilidade para lidar com o público\nOrganização para acompanhar pedidos e prazos\nConhecimento básico de informática e WhatsApp\nExperiência com vendas será um diferencial",
+      atividades:"Atender clientes presencialmente e pelo WhatsApp\nApresentar produtos, tirar dúvidas e fechar vendas\nEmitir pedidos e acompanhar a entrega\nOrganizar a loja, a vitrine e as prateleiras\nAcompanhar metas e registrar os resultados do dia",
       diferenciais:"Conhecimento em redes sociais\nCNH categoria B",
-      benefits:["alimentacao","transporte","premio","convenios","seguro"]}),
-    mkJob({cargo:"Estágio Administrativo",area:"Administrativo",contrato:"Estágio",modelo:"Presencial",
-      horario:"6 horas por dia (matriculado em curso)",
-      descricao:"Oportunidade para estudante que quer aprender na prática e se desenvolver na área administrativa.",
-      requisitos:"Estar matriculado em curso técnico ou superior\nConhecimento básico de informática (Word e Excel)\nOrganização e atenção aos detalhes",
-      atividades:"Organizar documentos e arquivos\nLançar informações em planilhas e sistemas\nAtender telefone, e-mail e clientes\nApoiar os demais setores nas rotinas do escritório",
-      diferenciais:"Disponibilidade para efetivação futura",
-      benefits:["transporte","alimentacao","educacao","formacao"]}),
-    mkJob({cargo:"Auxiliar de Logística",area:"Logística",quantidade:3,modelo:"Presencial",
-      horario:"Segunda a sexta, das 7h às 17h",
-      descricao:"Buscamos pessoa ágil e comprometida para atuar na separação e expedição de pedidos.",
-      requisitos:"Ensino fundamental completo\nAgilidade e disposição para atividades operacionais\nComprometimento e responsabilidade\nFacilidade para trabalhar em equipe",
-      atividades:"Separar e conferir pedidos\nEmbalar e etiquetar mercadorias\nManter o estoque limpo e organizado\nSeguir os procedimentos de segurança da empresa",
-      diferenciais:"Experiência anterior em logística\nDisponibilidade para horas extras",
-      benefits:["alimentacao","transporte","saude","seguro","esporte","descanso"]})
+      benefits:["vale-alimentacao","cesta-basica","vale-transporte","plano-saude","seguro-vida"]}),
+    mkJob({cargo:"Auxiliar Administrativo",area:"Administrativo",quantidade:1,modelo:"Presencial",contrato:"CLT",
+      horario:"Segunda a sexta, das 8h às 18h",
+      salarioModo:"faixa", salario:"R$ 2.000 a R$ 2.500",
+      descricao:"Buscamos profissional organizado e atento aos detalhes para apoiar a rotina administrativa da empresa.",
+      requisitos:"Ensino médio completo\nConhecimento de informática (Word, Excel e e-mail)\nOrganização e atenção aos detalhes\nBoa comunicação escrita e verbal\nExperiência na área administrativa será um diferencial",
+      atividades:"Organizar documentos, arquivos e correspondências\nLançar e conferir informações em planilhas e sistemas\nAtender telefone, e-mail e visitantes\nApoiar o controle de contas a pagar e a receber\nAuxiliar os demais setores nas rotinas do escritório",
+      diferenciais:"Cursando ensino superior\nConhecimento em rotinas financeiras",
+      benefits:["vale-alimentacao","vale-transporte","plano-saude","plano-odonto","auxilio-educacao","day-off"]})
   ];
-  var company=Object.assign(blankCompany("TechVale Soluções"),{
-    slogan:"Tecnologia que aproxima pessoas.", city:"Vale Azul/SP",
-    address:"Av. Exemplo, 1000 — Centro", whats:"(00) 9 0000-0000 (número de exemplo)",
-    email:"rh@techvale.exemplo", site:"www.techvale.exemplo", color:"#1565c0",
-    logo:"data:image/svg+xml,"+encodeURIComponent(logoSvg), logoName:"techvale-exemplo.svg"
+  var company=Object.assign(blankCompany("Minha Empresa"),{
+    slogan:"Venha fazer parte da nossa equipe!", city:"Sua cidade/UF",
+    address:"Rua Exemplo, 123 — Centro", whats:"(00) 00000-0000",
+    email:"contato@minhaempresa.com.br", site:"www.minhaempresa.com.br",
+    color:"#1565c0", logo:"", logoName:""
   });
-  return mkProfile("Exemplo — TechVale Soluções", company, jobs);
+  return mkProfile("Minha Empresa", company, jobs, defaultBenefitCatalog(), true);
+}
+function blankProfile(){
+  var job=blankJob(); job.benefits=[];
+  return mkProfile("Minha empresa", blankCompany(), [job], defaultBenefitCatalog(), false);
 }
 
 /* ================= estado + salvamento no aparelho ================= */
-var LS_KEY="gerador-vagas-v2";
-var state={profiles:[], activeId:null, view:"poster", firstRun:false};
+var LS_KEY="gerador-vagas-v3";
+var state={profiles:[], activeId:null, view:"poster", noticeDismissed:false};
+var editingBenefitId=null;
 function profile(){
   for(var i=0;i<state.profiles.length;i++) if(state.profiles[i].id===state.activeId) return state.profiles[i];
   return state.profiles[0];
 }
 function company(){ return profile().company; }
 function jobs(){ return profile().jobs; }
+function benefitCatalog(){ return profile().benefitCatalog||[]; }
 function selectedJob(){
   var p=profile();
   for(var i=0;i<p.jobs.length;i++) if(p.jobs[i].id===p.selectedId) return p.jobs[i];
@@ -830,51 +835,104 @@ function normalizeProfile(raw){
   var comp=Object.assign(blankCompany(), raw.company||{});
   if(!/^#[0-9a-f]{6}$/i.test(comp.color||"")) comp.color="#1565c0";
   if(comp.logo && !/^data:image\//i.test(comp.logo)) comp.logo="";
+  /* catálogo de benefícios da empresa (editável); sem catálogo salvo = padrão */
+  var catalog=[], seenId={}, seenLabel={};
+  function addBenefit(id,label,icon){
+    label=String(label||"").trim().slice(0,60);
+    if(!label) return null;
+    var key=label.toLowerCase();
+    if(seenLabel[key]) return seenLabel[key];
+    var bid=safeId(id,"b");
+    if(seenId[bid]) bid=uid("b");
+    var item={id:bid,label:label,icon:ICONS[icon]?icon:"star"};
+    catalog.push(item); seenId[bid]=item; seenLabel[key]=item;
+    return item;
+  }
+  if(Array.isArray(raw.benefitCatalog)){
+    raw.benefitCatalog.forEach(function(b){
+      if(b && typeof b==="object") addBenefit(b.id,b.label,b.icon);
+    });
+  }else{
+    defaultBenefitCatalog().forEach(function(b){ addBenefit(b.id,b.label,b.icon); });
+  }
   var js=Array.isArray(raw.jobs)?raw.jobs.map(function(j){return mkJob(j);}):[];
+  js.forEach(function(j){
+    var mapped=[];
+    j.benefits.forEach(function(id){
+      if(seenId[id]) mapped.push(id);
+      else if(OLD_BENEFIT_MAP[id] && seenId[OLD_BENEFIT_MAP[id]]) mapped.push(OLD_BENEFIT_MAP[id]);
+      else if(OLD_BENEFIT_LABELS[id]){
+        var old=OLD_BENEFIT_LABELS[id], item=addBenefit(id,old.label,old.icon);
+        if(item) mapped.push(item.id);
+      }
+    });
+    /* benefício personalizado de versão antiga entra no catálogo da empresa */
+    j.custom.forEach(function(c){
+      var item=addBenefit(slugify(c),c,"star");
+      if(item) mapped.push(item.id);
+    });
+    j.benefits=mapped.filter(function(id,i){return mapped.indexOf(id)===i;});
+    j.custom=[];
+  });
   var p={id:safeId(raw.id,"p"), label:raw.label||comp.name||"Empresa", company:comp, jobs:js,
+    benefitCatalog:catalog, isExample:raw.isExample===true,
     selectedId:raw.selectedId||(js[0]&&js[0].id)||null};
   if(!js.some(function(j){return j.id===p.selectedId;})) p.selectedId=js[0]?js[0].id:null;
   return p;
 }
 function loadState(){
+  /* dados de versões anteriores são descartados: o exemplo novo é o ponto de partida */
+  try{ localStorage.removeItem("gerador-vagas-v2"); localStorage.removeItem("gerador-vagas-v1"); }catch(e){}
   try{
     var raw=localStorage.getItem(LS_KEY);
     if(raw){
       var data=JSON.parse(raw);
-      /* exemplo embutido de versão anterior (logo em arquivo local) sai;
-         empresas cadastradas pelo usuário, com logo própria, ficam */
-      var raws=(data && Array.isArray(data.profiles)) ? data.profiles.filter(function(p){
-        return !(p && p.company && typeof p.company.logo==="string" &&
-                 p.company.logo.indexOf("assets/")===0);
-      }) : [];
+      var raws=(data && Array.isArray(data.profiles)) ? data.profiles : [];
       if(raws.length){
         state.profiles=raws.map(normalizeProfile).filter(Boolean);
-        state.activeId=data.activeId;
-        if(!state.profiles.some(function(p){return p.id===state.activeId;}))
-          state.activeId=state.profiles[0].id;
-        return;
+        if(state.profiles.length){
+          state.activeId=data.activeId;
+          state.noticeDismissed=data.noticeDismissed===true;
+          if(!state.profiles.some(function(p){return p.id===state.activeId;}))
+            state.activeId=state.profiles[0].id;
+          return;
+        }
       }
     }
   }catch(e){}
-  /* primeira abertura: genérico, sem marca — tela de boas-vindas decide */
-  var blank=mkProfile("Minha empresa", blankCompany(), [blankJob()]);
-  state.profiles=[blank]; state.activeId=blank.id; state.firstRun=true;
+  /* primeira abertura: exemplo simples já carregado e editável */
+  var example=exampleProfile();
+  state.profiles=[example]; state.activeId=example.id; state.noticeDismissed=false;
 }
-var saveTimer=null;
-function saveState(){
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(function(){
-    try{
-      localStorage.setItem(LS_KEY, JSON.stringify({profiles:state.profiles, activeId:state.activeId}));
-      var d=new Date(), el=document.getElementById("savedInfo");
-      if(el) el.textContent="Salvo neste aparelho • "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
-    }catch(e){
-      var el2=document.getElementById("savedInfo");
-      if(el2) el2.textContent="Não coube salvar (logo muito grande?) — exporte o backup JSON";
+var saveTimer=null, saveFailed=false;
+function writeState(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({profiles:state.profiles,
+      activeId:state.activeId, noticeDismissed:state.noticeDismissed}));
+    saveFailed=false;
+    var d=new Date(), el=document.getElementById("savedInfo");
+    if(el) el.textContent="Salvo neste aparelho • "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  }catch(e){
+    var el2=document.getElementById("savedInfo");
+    if(el2) el2.textContent="Não coube salvar (logo muito grande?) — exporte o backup JSON";
+    if(!saveFailed){
+      saveFailed=true;
       toast("Não consegui salvar neste aparelho. A logo pode estar grande demais — tente uma menor ou exporte o backup JSON.");
     }
-  },250);
+  }
 }
+function saveState(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(writeState,250);
+}
+function flushSave(){
+  clearTimeout(saveTimer);
+  writeState();
+}
+window.addEventListener("beforeunload",flushSave);
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden") flushSave();
+});
 
 /* ================= logo (prévia + canvas) ================= */
 var logoImage=new Image(), logoLoadedSrc="";
@@ -891,10 +949,10 @@ function ensureLogo(){
 }
 function applyBrand(){
   var color=company().color||"#1565c0", root=document.documentElement.style;
-  root.setProperty("--green",color);
-  root.setProperty("--green-dark",shade(color,0.72));
-  root.setProperty("--green-deep",shade(color,0.34));
-  root.setProperty("--green-soft",tint(color,0.86));
+  root.setProperty("--brand",color);
+  root.setProperty("--brand-dark",shade(color,0.72));
+  root.setProperty("--brand-deep",shade(color,0.34));
+  root.setProperty("--brand-soft",tint(color,0.86));
   root.setProperty("--brand-ink",inkOn(color));
   var meta=document.querySelector('meta[name="theme-color"]');
   if(meta) meta.setAttribute("content",color);
@@ -925,29 +983,17 @@ function metaItems(job){
   return out;
 }
 function jobBenefits(job){
-  var left=[],right=[];
-  BENEFITS.forEach(function(b){
-    if(job.benefits.indexOf(b.id)>=0)
-      (b.side==="L"?left:right).push({icon:b.icon,label:b.label,short:b.short});
-  });
-  job.custom.forEach(function(c){
-    var item={icon:"star",label:c,short:c};
-    if(left.length<=right.length) left.push(item); else right.push(item);
-  });
-  return {left:left,right:right,all:left.concat(right)};
+  var all=benefitCatalog().filter(function(b){
+    return job.benefits.indexOf(b.id)>=0;
+  }).map(function(b){ return {icon:b.icon,label:b.label}; });
+  var half=Math.ceil(all.length/2);
+  return {left:all.slice(0,half), right:all.slice(half), all:all};
 }
 function includedJobs(){ return jobs().filter(function(j){return j.include;}); }
 function unionBenefits(list){
-  var seen={},out=[];
-  BENEFITS.forEach(function(b){
-    if(list.some(function(j){return j.benefits.indexOf(b.id)>=0;}) && !seen[b.short]){
-      seen[b.short]=1; out.push({icon:b.icon,label:b.short});
-    }
-  });
-  list.forEach(function(j){ j.custom.forEach(function(c){
-    if(!seen[c]){ seen[c]=1; out.push({icon:"star",label:c}); }
-  });});
-  return out.slice(0,9);
+  return benefitCatalog().filter(function(b){
+    return list.some(function(j){return j.benefits.indexOf(b.id)>=0;});
+  }).map(function(b){ return {icon:b.icon,label:b.label}; }).slice(0,9);
 }
 function contactRows(){
   var c=company(), rows=[];
@@ -1073,6 +1119,12 @@ function renderPreview(){
   document.getElementById("btnDownloadMobile").disabled=disabled;
   document.getElementById("btnShare").disabled=disabled;
   document.getElementById("btnCopyText").disabled=disabled;
+  var noJobs=!jobs().length;
+  document.getElementById("btnDuplicate").disabled=noJobs;
+  document.getElementById("btnDuplicate2").disabled=noJobs;
+  document.getElementById("btnDelete").disabled=noJobs;
+  document.getElementById("btnExportAll").disabled=noJobs;
+  document.getElementById("btnExportAllTop").disabled=noJobs;
 }
 
 /* ================= resumo da empresa + lista + formulário ================= */
@@ -1081,9 +1133,13 @@ function initials(name){
   if(!parts.length) return "?";
   return (parts[0][0]+(parts[1]?parts[1][0]:"")).toUpperCase();
 }
+function renderBanner(){
+  document.getElementById("exampleBanner").hidden=
+    !(profile() && profile().isExample && !state.noticeDismissed);
+}
 function renderCompanySummary(){
   var c=company(), p=profile();
-  document.getElementById("brandChip").textContent=companyBadge();
+  document.getElementById("brandChip").textContent=((c.name||"").trim()||"Nova empresa").toUpperCase();
   document.getElementById("companyNameSummary").textContent=(c.name||"").trim()||"Sua empresa";
   var meta=[];
   if((c.city||"").trim()) meta.push(c.city.trim());
@@ -1118,17 +1174,34 @@ function renderList(){
       "</div></li>";
   }).join("") || '<li class="hint">Nenhuma vaga ainda.</li>';
 }
+function resetBenefitEditor(){
+  editingBenefitId=null;
+  var input=document.getElementById("newBenefit");
+  if(input) input.value="";
+  var btn=document.getElementById("btnAddBenefit");
+  if(btn) btn.textContent="Cadastrar benefício";
+  var cancel=document.getElementById("btnCancelBenefitEdit");
+  if(cancel) cancel.hidden=true;
+}
 function renderBenefitsForm(job){
-  document.getElementById("benefitsGrid").innerHTML=BENEFITS.map(function(b){
+  var catalog=benefitCatalog();
+  document.getElementById("benefitsGrid").innerHTML=catalog.length ? catalog.map(function(b){
     var checked=job && job.benefits.indexOf(b.id)>=0;
-    return '<label class="benefit-check"><input type="checkbox" data-benefit="'+b.id+'"'+(checked?" checked":"")+">"+
-      '<span class="bic">'+icon(b.icon)+"</span><span>"+esc(b.label)+"</span></label>";
-  }).join("");
-  document.getElementById("customList").innerHTML=(job?job.custom:[]).map(function(c,i){
-    return "<li>"+esc(c)+'<button type="button" data-remove-custom="'+i+'" aria-label="Remover benefício '+esc(c)+'">×</button></li>';
-  }).join("");
+    return '<div class="benefit-item'+(editingBenefitId===b.id?" editing":"")+'">'+
+      '<label class="benefit-check"><input type="checkbox" data-benefit="'+esc(b.id)+'"'+(checked?" checked":"")+">"+
+      '<span class="bic">'+icon(b.icon)+"</span><span>"+esc(b.label)+"</span></label>"+
+      '<div class="benefit-ops">'+
+        '<button type="button" class="icon-btn" data-edit-benefit="'+esc(b.id)+'" title="Renomear benefício" aria-label="Renomear benefício '+esc(b.label)+'">'+icon("pencil")+"</button>"+
+        '<button type="button" class="icon-btn danger" data-delete-benefit="'+esc(b.id)+'" title="Excluir benefício" aria-label="Excluir benefício '+esc(b.label)+'">'+icon("trash")+"</button>"+
+      "</div></div>";
+  }).join("") : '<p class="benefits-empty">Nenhum benefício cadastrado. Cadastre o primeiro abaixo, ex.: Vale-alimentação.</p>';
+  var btn=document.getElementById("btnAddBenefit");
+  if(btn) btn.textContent=editingBenefitId?"Salvar nome":"Cadastrar benefício";
+  var cancel=document.getElementById("btnCancelBenefitEdit");
+  if(cancel) cancel.hidden=!editingBenefitId;
 }
 function fillForm(){
+  resetBenefitEditor();
   var job=selectedJob();
   document.getElementById("editorBody").hidden=!job;
   document.getElementById("editorEmpty").hidden=!!job;
@@ -1178,7 +1251,7 @@ function renderColorPresets(){
   }).join("");
 }
 function refreshAll(){
-  applyBrand(); renderCompanySummary(); renderList(); fillForm(); renderPreview(); saveState();
+  applyBrand(); renderBanner(); renderCompanySummary(); renderList(); fillForm(); renderPreview(); saveState();
 }
 function refreshPreviewAndList(){
   renderCompanySummary(); renderList(); renderPreview(); saveState();
@@ -1276,14 +1349,19 @@ function drawSectionBadge(ctx,x,y,label,s,center,W){
   ctx.textBaseline="alphabetic";
   return y+bh;
 }
+function contactLineEstimate(){
+  return contactRows().reduce(function(a,r){
+    return a+Math.max(1,Math.ceil(r.text.length/42));
+  },0);
+}
 function footerReserve(s){
-  var rows=contactRows().length;
-  return (250+Math.max(0,rows-3)*54+((company().slogan||"").trim()?0:-60))*s+80;
+  var linesEst=contactLineEstimate();
+  return (250+Math.max(0,linesEst-3)*54+((company().slogan||"").trim()?0:-60))*s+80;
 }
 function drawFooter(ctx,W,H,s,showPcd){
   var c=company(), pad=96*s, rows=contactRows();
   var slogan=(c.slogan||"").trim();
-  var footH=(slogan?250:190)*s+Math.max(0,rows.length-3)*54*s;
+  var footH=(slogan?250:190)*s+Math.max(0,contactLineEstimate()-3)*54*s;
   var top=H-pad*0.72-footH, sy=top+34*s;
   if(slogan){
     ctx.font=font(500,34*s);
@@ -1326,13 +1404,24 @@ function drawFooter(ctx,W,H,s,showPcd){
   }
   return top;
 }
+function metaPillRows(ctx,job,maxW,s){
+  ctx.font=font(700,34*s);
+  var rows=[[]], width=0;
+  metaItems(job).forEach(function(item){
+    var pw=ctx.measureText(item).width+48*s;
+    if(width>0 && width+14*s+pw>maxW){ rows.push([]); width=0; }
+    rows[rows.length-1].push({text:item,w:pw});
+    width+=(width?14*s:0)+pw;
+  });
+  return rows;
+}
 function measurePoster(ctx,job,W,s){
   var pad=96*s, inner=W-pad*2, h=0;
   h+=92*s;
   ctx.font=font(500,76*s);
   h+=52*s+wrap(ctx,job.cargo||"Nova vaga",inner).length*90*s+10*s;
-  ctx.font=font(700,36*s);
-  h+=wrap(ctx,metaItems(job).join("  •  "),inner-40*s).length*50*s+30*s;
+  var metaRowCount=metaPillRows(ctx,job,inner,s).length;
+  h+=metaRowCount*56*s+(metaRowCount-1)*12*s+30*s;
   if(job.horario){
     ctx.font=font(500,44*s);
     var labelW=ctx.measureText("HORÁRIO:  ").width;
@@ -1381,13 +1470,25 @@ function drawPosterCanvas(job){
     y+=90*s; ctx.fillText(l,W/2,y-14*s);
   });
   y+=16*s;
-  /* meta: área • contrato • modelo • vagas • salário • prazo */
-  ctx.font=font(700,36*s); ctx.fillStyle=brandDeep();
-  wrap(ctx,metaItems(job).join("  •  "),inner-40*s).forEach(function(l){
-    y+=50*s; ctx.fillText(l,W/2,y-10*s);
+  /* meta em selos, igual à prévia: área, contrato, modelo, vagas, salário, prazo */
+  metaPillRows(ctx,job,inner,s).forEach(function(row){
+    var total=row.reduce(function(a,p){return a+p.w;},0)+14*s*(row.length-1);
+    var px=(W-total)/2;
+    row.forEach(function(pill){
+      ctx.fillStyle="#ffffff";
+      roundRect(ctx,px,y,pill.w,56*s,28*s); ctx.fill();
+      ctx.strokeStyle=tint(brand(),0.45); ctx.lineWidth=2.5*s;
+      roundRect(ctx,px,y,pill.w,56*s,28*s); ctx.stroke();
+      ctx.font=font(700,34*s); ctx.fillStyle=brandDeep();
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.fillText(pill.text,px+pill.w/2,y+29*s);
+      ctx.textBaseline="alphabetic";
+      px+=pill.w+14*s;
+    });
+    y+=56*s+12*s;
   });
   ctx.textAlign="left";
-  y+=30*s;
+  y+=18*s;
   if(job.horario){
     ctx.font=font(600,44*s); ctx.fillStyle=brandDark();
     ctx.fillText("HORÁRIO:",pad,y+44*s);
@@ -1461,7 +1562,16 @@ function drawInfoCanvas(){
   for(var i=0;i<list.length;i+=2) rows.push(list.slice(i,i+2));
   var rowH=rows.map(function(r){ return Math.max.apply(null,r.map(cardHeight)); });
   var bens=unionBenefits(list);
-  var benRows=Math.ceil(bens.length/3), benH=bens.length?96+benRows*86+30:0;
+  var benColW=(inner-88)/3, benRowH=[];
+  for(var bi=0;bi<bens.length;bi+=3){
+    var maxLines=1;
+    measure.font=font(500,32);
+    bens.slice(bi,bi+3).forEach(function(b){
+      maxLines=Math.max(maxLines,wrap(measure,b.label,benColW-78).length);
+    });
+    benRowH.push(Math.max(86,maxLines*40+46));
+  }
+  var benH=bens.length?96+benRowH.reduce(function(a,b){return a+b;},0)+30:0;
   var gridH=rowH.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,rows.length-1);
   var H=Math.max(2268,86+92+70+96+64+gridH+44+benH+60+footerReserve(1));
   var canvas=document.createElement("canvas");
@@ -1474,7 +1584,7 @@ function drawInfoCanvas(){
   y+=118; ctx.fillText("Estamos contratando!",W/2,y);
   var sub=list.length+(list.length===1?" vaga aberta":" vagas abertas")+
     ((company().city||"").trim()?" • "+company().city.trim():"");
-  ctx.font=font(500,42); ctx.fillStyle="#3c4a3f";
+  ctx.font=font(500,42); ctx.fillStyle="#3d4c5c";
   y+=64; ctx.fillText(sub,W/2,y);
   ctx.textAlign="left";
   y+=52;
@@ -1493,12 +1603,12 @@ function drawInfoCanvas(){
         wrap(ctx,j.horario,colW-72).forEach(function(l){ cy+=46; ctx.fillText(l,x+36,cy-10); });
         cy+=10;
       }
-      ctx.font=font(600,33); ctx.fillStyle="#46554a";
+      ctx.font=font(600,33); ctx.fillStyle="#46586a";
       wrap(ctx,metaItems(j).join(" • "),colW-72).forEach(function(l){ cy+=44; ctx.fillText(l,x+36,cy-10); });
       cy+=16;
       var req=lines(j.requisitos).slice(0,3);
       if(req.length){
-        ctx.font=font(800,28); ctx.fillStyle="#7a877c";
+        ctx.font=font(800,28); ctx.fillStyle="#77879a";
         cy+=34; ctx.fillText("R E Q U I S I T O S",x+36,cy-8);
         ctx.font=font(400,37); ctx.fillStyle=INK;
         req.forEach(function(r){
@@ -1519,12 +1629,13 @@ function drawInfoCanvas(){
     ctx.fillStyle=brandDeep(); roundRect(ctx,pad,y,inner,benH,30); ctx.fill();
     ctx.font=font(800,40); ctx.fillStyle="#ffffff";
     ctx.fillText("BENEFÍCIOS",pad+44,y+66);
-    var bw=(inner-88)/3;
+    var bw=benColW, rowY=y+96;
     bens.forEach(function(b,i){
-      var bx=pad+44+(i%3)*bw, by=y+96+Math.floor(i/3)*86;
+      if(i>0 && i%3===0) rowY+=benRowH[Math.floor(i/3)-1];
+      var bx=pad+44+(i%3)*bw, by=rowY;
       drawIcon(ctx,b.icon,bx,by,52,brand(),1.8);
       ctx.font=font(500,32); ctx.fillStyle="#ffffff";
-      wrap(ctx,b.label,bw-78).slice(0,2).forEach(function(l,li){
+      wrap(ctx,b.label,bw-78).forEach(function(l,li){
         ctx.fillText(l,bx+70,by+36+li*40);
       });
     });
@@ -1586,9 +1697,15 @@ function shareCurrent(){
 function exportAll(){
   if(!jobs().length){ toast("Nenhuma vaga para exportar."); return; }
   ensureAssets().then(function(){
+    var usedNames={};
+    function uniqueName(name){
+      if(!usedNames[name]){ usedNames[name]=1; return name; }
+      var n=++usedNames[name];
+      return name.replace(/\.png$/,"-"+n+".png");
+    }
     var queue=jobs().map(function(j){
       return {make:function(){return drawPosterCanvas(j);},
-              name:"vaga-"+companySlug()+"-"+slugify(j.cargo)+".png"};
+              name:uniqueName("vaga-"+companySlug()+"-"+slugify(j.cargo)+".png")};
     });
     if(includedJobs().length) queue.push({
       make:function(){return drawInfoCanvas();},
@@ -1733,6 +1850,7 @@ function applyTemplate(){
 function switchProfile(id){
   if(!state.profiles.some(function(p){return p.id===id;})) return;
   state.activeId=id; state.view="poster"; logoLoadedSrc="";
+  resetBenefitEditor();
   fillCompanyForm(); refreshAll(); ensureLogo();
 }
 function addProfile(p,msg){
@@ -1742,28 +1860,47 @@ function addProfile(p,msg){
   return p;
 }
 function newCompanyProfile(name){
-  var p=mkProfile(name||"Nova empresa", blankCompany(name||""), [blankJob()]);
+  var p=blankProfile();
+  p.label=name||"Nova empresa";
+  p.company.name=name||"";
   return addProfile(p,"Nova empresa criada — preencha nome, logo e contatos.");
 }
-function startFromZero(){
-  var p=mkProfile("Minha empresa", blankCompany(), [blankJob()]);
-  addProfile(p,"Começando do zero: cadastre sua empresa e a primeira vaga.");
-  openCompanyModal();
+function replaceActiveProfile(fresh,msg){
+  var idx=state.profiles.indexOf(profile());
+  fresh.id=profile().id;
+  state.profiles[idx]=fresh;
+  state.activeId=fresh.id;
+  state.view="poster"; logoLoadedSrc="";
+  resetBenefitEditor();
+  fillCompanyForm(); refreshAll();
+  if(msg) toast(msg);
 }
-function loadExample(){
-  var existing=null;
-  state.profiles.forEach(function(p){ if(p.label==="Exemplo — TechVale Soluções") existing=p; });
-  if(existing){
-    switchProfile(existing.id);
-    toast("Exemplo fictício carregado — edite à vontade, suas outras empresas ficam guardadas.");
-  }else{
-    addProfile(exampleProfile(),"Exemplo fictício carregado com 4 vagas — empresa inventada só para você ver como fica; edite ou apague quando quiser.");
-  }
+function restoreExample(){
+  confirmModal("Restaurar exemplo?",
+    "Isso substitui a empresa e as vagas atuais pelos dados de exemplo (Minha Empresa, Vendedor(a) e Auxiliar Administrativo). Exporte o backup JSON antes se quiser guardar o que está aqui.",
+    "Restaurar exemplo").then(function(ok){
+    if(!ok) return;
+    state.noticeDismissed=false;
+    replaceActiveProfile(exampleProfile(),
+      "Exemplo restaurado — edite os dados ou limpe tudo para começar do zero.");
+  });
+}
+function clearAll(){
+  confirmModal("Limpar tudo e começar do zero?",
+    "Isso apaga a empresa, a logo e todas as vagas atuais deste perfil e deixa uma vaga em branco. Os benefícios de exemplo continuam cadastrados para você marcar ou excluir. Exporte o backup JSON antes se quiser guardar.",
+    "Limpar tudo").then(function(ok){
+    if(!ok) return;
+    state.noticeDismissed=true;
+    replaceActiveProfile(blankProfile(),
+      "Tudo limpo. Cadastre sua empresa e crie suas vagas.");
+    openCompanyModal();
+  });
 }
 function duplicateProfile(){
   var src=profile();
   var copy=normalizeProfile(JSON.parse(JSON.stringify(src)));
   copy.id=uid("p");
+  copy.isExample=false;
   copy.label=src.label+" (cópia)";
   copy.jobs.forEach(function(j){ j.id=uid("v"); });
   copy.selectedId=copy.jobs[0]?copy.jobs[0].id:null;
@@ -1776,10 +1913,7 @@ function deleteProfile(){
     "Excluir empresa").then(function(ok){
     if(!ok) return;
     state.profiles=state.profiles.filter(function(x){return x.id!==p.id;});
-    if(!state.profiles.length){
-      var blank=mkProfile("Minha empresa",blankCompany(),[blankJob()]);
-      state.profiles=[blank];
-    }
+    if(!state.profiles.length) state.profiles=[blankProfile()];
     switchProfile(state.profiles[0].id);
     fillCompanyForm();
     toast("Empresa excluída.");
@@ -1827,16 +1961,79 @@ function handleLogoFile(file){
     canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
     canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
     URL.revokeObjectURL(url);
-    var isPng=/png/i.test(file.type);
+    var isPng=/png|webp/i.test(file.type);
     var dataUrl=canvas.toDataURL(isPng?"image/png":"image/jpeg",0.9);
     setLogo(dataUrl,file.name,
       "Logo aplicada. Ela tinha "+mb.toFixed(1)+" MB e foi reduzida para caber no salvamento deste aparelho.");
   };
   img.onerror=function(){
     URL.revokeObjectURL(url);
-    toast("Não consegui ler essa imagem. Use PNG, JPG ou SVG.");
+    toast("Não consegui ler essa imagem. Use PNG, JPG, WebP ou SVG.");
   };
   img.src=url;
+}
+
+/* ================= ações: cadastrar benefícios ================= */
+function submitBenefit(){
+  var input=document.getElementById("newBenefit");
+  var val=input.value.trim().slice(0,60), job=selectedJob();
+  if(!val){
+    toast("Digite o nome do benefício, ex.: Cesta básica.");
+    input.focus();
+    return;
+  }
+  var duplicate=benefitCatalog().some(function(b){
+    return b.id!==editingBenefitId && b.label.toLowerCase()===val.toLowerCase();
+  });
+  if(duplicate){
+    toast("Esse benefício já está cadastrado: "+val);
+    input.focus();
+    return;
+  }
+  if(editingBenefitId){
+    var item=null;
+    benefitCatalog().forEach(function(b){ if(b.id===editingBenefitId) item=b; });
+    if(!item){ resetBenefitEditor(); renderBenefitsForm(job); return; }
+    item.label=val;
+    resetBenefitEditor();
+    renderBenefitsForm(job); renderPreview(); flushSave();
+    toast("Benefício renomeado para “"+val+"” em todas as vagas.");
+  }else{
+    var created={id:uid("b"),label:val,icon:"star"};
+    benefitCatalog().push(created);
+    if(job && job.benefits.indexOf(created.id)<0) job.benefits.push(created.id);
+    resetBenefitEditor();
+    renderBenefitsForm(job); renderPreview(); flushSave();
+    toast("Benefício cadastrado: "+val+(job?" (já marcado nesta vaga).":"."));
+  }
+}
+function startEditBenefit(id){
+  var item=null;
+  benefitCatalog().forEach(function(b){ if(b.id===id) item=b; });
+  if(!item) return;
+  editingBenefitId=id;
+  var input=document.getElementById("newBenefit");
+  input.value=item.label;
+  renderBenefitsForm(selectedJob());
+  input.focus(); input.select();
+}
+function deleteBenefit(id){
+  var item=null;
+  benefitCatalog().forEach(function(b){ if(b.id===id) item=b; });
+  if(!item) return;
+  var used=jobs().filter(function(j){return j.benefits.indexOf(id)>=0;}).length;
+  confirmModal("Excluir benefício?",
+    "“"+item.label+"” sai do cadastro e de "+used+" vaga(s) que o usam. Você pode cadastrá-lo de novo depois.",
+    "Excluir benefício").then(function(ok){
+    if(!ok) return;
+    profile().benefitCatalog=benefitCatalog().filter(function(b){return b.id!==id;});
+    jobs().forEach(function(j){
+      j.benefits=j.benefits.filter(function(b){return b!==id;});
+    });
+    if(editingBenefitId===id) resetBenefitEditor();
+    renderBenefitsForm(selectedJob()); renderPreview(); flushSave();
+    toast("Benefício excluído: "+item.label);
+  });
 }
 
 /* ================= backup JSON (empresa + vagas) ================= */
@@ -1858,14 +2055,15 @@ function downloadBackup(){
   logoForExport().then(function(logo){
     var p=profile();
     var data={
-      app:"gerador-de-vagas", version:2, exportedAt:new Date().toISOString(),
+      app:"gerador-de-vagas", version:3, exportedAt:new Date().toISOString(),
       profile:{label:p.label,
         company:Object.assign({},p.company,{logo:logo}),
+        benefitCatalog:p.benefitCatalog,
         jobs:p.jobs}
     };
     var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
     downloadBlob(blob,"gerador-de-vagas-"+companySlug()+".json");
-    toast("Backup baixado: empresa, logo e "+p.jobs.length+" vaga(s).");
+    toast("Backup baixado: empresa, logo, benefícios e "+p.jobs.length+" vaga(s).");
   });
 }
 function importBackup(file){
@@ -1884,6 +2082,7 @@ function importBackup(file){
     if(!raw || !Array.isArray(raw.jobs)) throw new Error("formato");
     var p=normalizeProfile(raw);
     p.id=uid("p");
+    p.isExample=false;
     p.jobs.forEach(function(j){ j.id=uid("v"); });
     p.selectedId=p.jobs[0]?p.jobs[0].id:null;
     if(state.profiles.some(function(x){return x.label===p.label;})) p.label=p.label+" (importada)";
@@ -1903,8 +2102,8 @@ function labelButtons(){
   document.getElementById("btnHelpTop").innerHTML=icon("help");
   set("btnNew","plus","Nova em branco");
   set("btnDuplicate","copy","Duplicar vaga");
-  set("btnExample","file","Exemplo fictício");
-  set("btnZero","refresh","Começar do zero");
+  set("btnRestoreExample","refresh","Restaurar exemplo");
+  set("btnClearAll","trash","Limpar tudo / zero");
   set("btnExportAll","download","Exportar todas as imagens");
   set("btnBackup","download","Exportar empresa + vagas (JSON)");
   set("btnImport","upload","Importar modelo (JSON)");
@@ -1989,22 +2188,19 @@ function bind(){
     }
     renderPreview(); saveState();
   });
-  function addCustom(){
-    var input=document.getElementById("customBenefit"), val=input.value.trim(), job=selectedJob();
-    if(!job || !val) return;
-    if(job.custom.indexOf(val)<0) job.custom.push(val);
-    input.value="";
-    renderBenefitsForm(job); renderPreview(); saveState();
-  }
-  document.getElementById("btnAddBenefit").addEventListener("click",addCustom);
-  document.getElementById("customBenefit").addEventListener("keydown",function(e){
-    if(e.key==="Enter"){ e.preventDefault(); addCustom(); }
+  document.getElementById("benefitsGrid").addEventListener("click",function(e){
+    var edit=e.target.closest("[data-edit-benefit]"),
+        del=e.target.closest("[data-delete-benefit]");
+    if(edit) startEditBenefit(edit.getAttribute("data-edit-benefit"));
+    else if(del) deleteBenefit(del.getAttribute("data-delete-benefit"));
   });
-  document.getElementById("customList").addEventListener("click",function(e){
-    var btn=e.target.closest("[data-remove-custom]"), job=selectedJob();
-    if(!btn||!job) return;
-    job.custom.splice(Number(btn.getAttribute("data-remove-custom")),1);
-    renderBenefitsForm(job); renderPreview(); saveState();
+  document.getElementById("btnAddBenefit").addEventListener("click",submitBenefit);
+  document.getElementById("newBenefit").addEventListener("keydown",function(e){
+    if(e.key==="Enter"){ e.preventDefault(); submitBenefit(); }
+  });
+  document.getElementById("btnCancelBenefitEdit").addEventListener("click",function(){
+    resetBenefitEditor();
+    renderBenefitsForm(selectedJob());
   });
 
   /* empresa */
@@ -2013,9 +2209,11 @@ function bind(){
   Object.keys(companyFields).forEach(function(id){
     document.getElementById(id).addEventListener("input",function(e){
       company()[companyFields[id]]=e.target.value;
-      if(id==="coName" && e.target.value.trim() &&
-         !/\(cópia\)|Exemplo/.test(profile().label)){
-        profile().label=e.target.value.trim();
+      if(id==="coName"){
+        if(e.target.value.trim() && !/\(cópia\)|\(importada\)/.test(profile().label))
+          profile().label=e.target.value.trim();
+        if(e.target.value.trim()!=="Minha Empresa") profile().isExample=false;
+        renderBanner();
       }
       renderCompanySummary(); renderPreview(); saveState();
     });
@@ -2067,33 +2265,6 @@ function bind(){
     if(e.target===this) closeOverlay("helpBack");
   });
 
-  /* boas-vindas */
-  document.getElementById("btnWelcomeStart").addEventListener("click",function(){
-    var name=document.getElementById("welcomeName").value.trim();
-    if(name){
-      company().name=name;
-      profile().label=name;
-    }
-    closeOverlay("welcomeBack");
-    refreshAll();
-    openCompanyModal();
-    toast(name?("Bem-vindo(a), "+name+"! Complete logo e contatos, depois crie suas vagas.")
-              :"Cadastre sua empresa para começar.");
-  });
-  document.getElementById("welcomeName").addEventListener("keydown",function(e){
-    if(e.key==="Enter"){ e.preventDefault(); document.getElementById("btnWelcomeStart").click(); }
-  });
-  document.getElementById("btnWelcomeExample").addEventListener("click",function(){
-    closeOverlay("welcomeBack");
-    loadExample();
-  });
-  document.getElementById("btnWelcomeZero").addEventListener("click",function(){
-    closeOverlay("welcomeBack");
-    refreshAll();
-    document.getElementById("fCargo").focus();
-    toast("Vaga em branco pronta — use um modelo pronto se quiser uma ajudinha.");
-  });
-
   /* navegação / ações gerais */
   document.getElementById("segPoster").addEventListener("click",function(){
     state.view="poster"; renderPreview();
@@ -2110,10 +2281,16 @@ function bind(){
   ["btnNewTop","btnNew","btnNewEmpty"].forEach(function(id){
     document.getElementById(id).addEventListener("click",addBlankJob);
   });
-  ["btnExample","btnExampleEmpty"].forEach(function(id){
-    document.getElementById(id).addEventListener("click",loadExample);
+  ["btnRestoreExample","btnRestoreEmpty","btnBannerRestore"].forEach(function(id){
+    document.getElementById(id).addEventListener("click",restoreExample);
   });
-  document.getElementById("btnZero").addEventListener("click",startFromZero);
+  ["btnClearAll","btnBannerClear"].forEach(function(id){
+    document.getElementById(id).addEventListener("click",clearAll);
+  });
+  document.getElementById("btnBannerDismiss").addEventListener("click",function(){
+    state.noticeDismissed=true;
+    renderBanner(); saveState();
+  });
   document.getElementById("btnDuplicate").addEventListener("click",function(){
     var j=selectedJob(); if(j) duplicateJob(j.id);
   });
@@ -2154,10 +2331,6 @@ bind();
 fillCompanyForm();
 refreshAll();
 ensureLogo();
-if(state.firstRun){
-  openOverlay("welcomeBack");
-  setTimeout(function(){ document.getElementById("welcomeName").focus(); },60);
-}
 </script>
 </body>
 </html>
