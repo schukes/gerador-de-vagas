@@ -32,12 +32,6 @@ Tudo fica salvo **só no aparelho de quem usa** (localStorage do navegador).
 Nenhum dado é enviado para servidor algum. Para trocar de aparelho ou fazer
 backup, use a exportação em JSON.
 
-## Publicar no GitHub Pages
-
-1. Crie um repositório e suba o `index.html` (e este README).
-2. Em **Settings → Pages**, selecione a branch principal e a pasta raiz.
-3. Pronto: o link gerado é o gerador funcionando para qualquer empresa.
-
 ## Licença
 
 MIT — use, copie e adapte livremente, mantendo o aviso de copyright.
