@@ -59,7 +59,7 @@ svg.ic path{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;
 
 /* ---------- aviso de exemplo ---------- */
 .example-banner{max-width:1700px;margin:14px auto 0;padding:0 16px}
-.example-banner-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+.example-banner-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#14202e;
   background:var(--brand-soft);border:1.5px solid color-mix(in srgb,var(--brand) 45%,transparent);
   border-radius:12px;padding:10px 14px}
 .example-banner p{margin:0;flex:1 1 320px;font-size:13.5px;line-height:1.45}
@@ -96,7 +96,8 @@ select:focus,input:focus,textarea:focus{border-color:var(--brand);outline:none;b
 /* ---------- lista de vagas ---------- */
 .job-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto}
 .job-item{display:flex;gap:8px;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2)}
-.job-item.active{border-color:var(--brand);background:var(--brand-soft)}
+.job-item.active{border-color:var(--brand);background:var(--brand-soft);color:#14202e}
+.job-item.active .job-main span{color:#46586a}
 .job-item.off .job-main b{color:var(--muted)}
 .job-main{flex:1;min-width:0;text-align:left;background:none;border:0;padding:2px;min-height:40px}
 .job-main b{display:block;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
@@ -123,19 +124,19 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .template-row{display:flex;gap:8px}
 .template-row select{flex:1;min-width:0}
 .benefits-grid{display:flex;flex-direction:column;gap:8px}
-.benefit-hint{font-size:12.5px;color:var(--muted);margin:-2px 0 10px;line-height:1.45}
+.benefit-hint{font-size:13.5px;color:var(--muted);margin:-2px 0 10px;line-height:1.5}
 .benefit-item{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:10px;
-  padding:5px 7px 5px 11px;background:var(--panel2);min-height:46px}
-.benefit-item:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+  padding:6px 8px 6px 12px;background:var(--panel2);min-height:54px}
+.benefit-item:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:#14202e}
 .benefit-item.editing{outline:3px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:1px}
-.benefit-check{display:flex;gap:9px;align-items:center;flex:1;min-width:0;cursor:pointer;
-  font-size:13.5px;line-height:1.35;padding:6px 0}
-.benefit-check input{width:19px;height:19px;margin:0;accent-color:var(--brand-dark);flex:none}
-.benefit-check .bic{color:var(--brand-dark);font-size:17px;flex:none}
+.field label.benefit-check{display:flex;gap:11px;align-items:center;flex:1;min-width:0;cursor:pointer;
+  font-size:15.5px;font-weight:600;line-height:1.35;padding:8px 0;margin:0}
+.benefit-check input{width:21px;height:21px;margin:0;accent-color:var(--brand-dark);flex:none}
+.benefit-check .bic{color:var(--brand-dark);font-size:20px;flex:none;display:inline-flex}
 .benefit-check span:last-child{overflow-wrap:anywhere}
 .benefit-ops{display:flex;gap:4px;flex:none}
-.benefit-ops .icon-btn{width:33px;height:33px;min-height:33px}
-.benefits-empty{font-size:13px;color:var(--muted);margin:0}
+.benefit-ops .icon-btn{width:36px;height:36px;min-height:36px}
+.benefits-empty{font-size:14px;color:var(--muted);margin:0}
 .custom-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .custom-row input{flex:1 1 170px;min-width:0}
 .switch-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed var(--line);font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
@@ -157,23 +158,23 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .poster .top-badge{align-self:center;background:var(--brand);color:var(--brand-ink);font-weight:700;letter-spacing:.05em;
   font-size:1.5em;padding:.34em 1.15em;border-radius:.42em;line-height:1.15;text-align:center;max-width:70%}
 .poster:has(.company-logo) .top-badge{max-width:56%}
-.poster h3.cargo{text-align:center;font-size:1.78em;font-weight:500;margin:.55em 0 .3em;line-height:1.18;overflow-wrap:anywhere}
-.poster .meta{display:flex;flex-wrap:wrap;gap:.35em;justify-content:center;margin:0 0 .75em}
+.poster h3.cargo{text-align:center;font-size:1.78em;font-weight:500;margin:.45em 0 .25em;line-height:1.18;overflow-wrap:anywhere}
+.poster .meta{display:flex;flex-wrap:wrap;gap:.35em;justify-content:center;margin:0 0 .58em}
 .poster .meta span{background:#fff;border:1.5px solid color-mix(in srgb,var(--brand) 55%,#bbb);color:var(--brand-deep);
   font-weight:700;font-size:.78em;padding:.24em .75em;border-radius:999px;line-height:1.3}
-.poster .horario{font-size:1.02em;margin:0 0 .7em;line-height:1.4;overflow-wrap:anywhere}
+.poster .horario{font-size:1.02em;margin:0 0 .52em;line-height:1.4;overflow-wrap:anywhere}
 .poster .horario b{color:var(--brand-dark);font-weight:700;letter-spacing:.04em;margin-right:.45em}
-.poster .descricao{margin:0 0 .8em;overflow-wrap:anywhere}
+.poster .descricao{margin:0 0 .62em;overflow-wrap:anywhere}
 .poster .sec-badge{display:inline-block;background:var(--brand);color:var(--brand-ink);font-weight:600;letter-spacing:.05em;
-  font-size:.92em;padding:.22em .95em;border-radius:.38em;margin:0 0 .45em;line-height:1.25}
+  font-size:.92em;padding:.22em .95em;border-radius:.38em;margin:0 0 .38em;line-height:1.25}
 .poster .sec-badge.center{align-self:center;margin-top:.2em}
-.poster ul.bullets{list-style:none;margin:0 0 .8em;padding:0}
-.poster ul.bullets li{position:relative;padding-left:1.15em;margin-bottom:.26em;overflow-wrap:anywhere}
+.poster ul.bullets{list-style:none;margin:0 0 .6em;padding:0}
+.poster ul.bullets li{position:relative;padding-left:1.15em;margin-bottom:.19em;overflow-wrap:anywhere}
 .poster ul.bullets li::before{content:"•";position:absolute;left:.18em;font-weight:700}
-.poster .benefits{display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.6em;margin-bottom:.4em}
+.poster .benefits{display:grid;grid-template-columns:1fr 1fr;gap:0 1em;margin-bottom:.35em}
 .poster .benefits ul{list-style:none;margin:0;padding:0}
-.poster .benefits li{display:flex;gap:.55em;align-items:flex-start;margin-bottom:.5em;font-size:.82em;line-height:1.3;overflow-wrap:anywhere}
-.poster .benefits .bic{color:var(--brand-dark);font-size:1.55em;line-height:1;margin-top:-.08em}
+.poster .benefits li{display:flex;gap:.55em;align-items:center;margin-bottom:.38em;font-size:1em;font-weight:500;line-height:1.3;overflow-wrap:anywhere;background:#fff;border-radius:.55em;padding:.36em .6em}
+.poster .benefits .bic{color:var(--brand-dark);font-size:1.15em;line-height:1;flex:none;display:inline-flex}
 .poster .foot{margin-top:auto;padding-top:.7em}
 .poster .slogan{display:flex;align-items:center;gap:.8em;font-size:.8em;white-space:nowrap;margin-bottom:.85em}
 .poster .slogan span{overflow:hidden;text-overflow:ellipsis}
@@ -202,10 +203,10 @@ details.box p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.5}
 .poster .info-card li{position:relative;padding-left:1em;margin-bottom:.28em;overflow-wrap:anywhere}
 .poster .info-card li::before{content:"•";position:absolute;left:.1em;color:var(--brand-dark);font-weight:800}
 .poster .info-benefits{background:var(--brand-deep);color:#fff;border-radius:.8em;padding:1em 1.1em;margin-bottom:.4em}
-.poster .info-benefits h4{margin:0 0 .7em;font-size:1em;letter-spacing:.06em}
-.poster .info-benefits .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.65em 1em}
-.poster .info-benefits .item{display:flex;gap:.5em;align-items:flex-start;font-size:.76em;line-height:1.3}
-.poster .info-benefits .bic{color:var(--brand);font-size:1.5em;line-height:1}
+.poster .info-benefits h4{margin:0 0 .7em;font-size:1.05em;letter-spacing:.06em}
+.poster .info-benefits .grid{display:grid;grid-template-columns:1fr 1fr;gap:.55em .8em}
+.poster .info-benefits .item{display:flex;gap:.55em;align-items:center;font-size:.97em;font-weight:600;line-height:1.3;background:rgba(255,255,255,.09);border-radius:.55em;padding:.5em .65em;overflow-wrap:anywhere}
+.poster .info-benefits .bic{color:color-mix(in srgb,var(--brand) 42%,#fff);font-size:1.15em;line-height:1;flex:none;display:inline-flex}
 .preview-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .preview-actions .btn{flex:1 1 150px;max-width:230px;padding:12px 14px;font-size:15px}
 .preview-note{text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 0;line-height:1.5}
@@ -1011,7 +1012,7 @@ function posterScale(job){
     (job.atividades||"").length+(job.diferenciais||"").length;
   var items=lines(job.requisitos).length+lines(job.atividades).length+lines(job.diferenciais).length;
   var benChars=jobBenefits(job).all.reduce(function(a,b){return a+b.label.length;},0);
-  var score=chars+items*55+benChars*2.2+metaItems(job).join(" ").length*2;
+  var score=chars+items*55+benChars*3.2+jobBenefits(job).all.length*85+metaItems(job).join(" ").length*2;
   if(score<850) return 1.04;
   if(score<1150) return 0.98;
   if(score<1450) return 0.92;
@@ -1443,11 +1444,11 @@ function measurePoster(ctx,job,W,s){
   var ben=jobBenefits(job);
   if(ben.all.length){
     h+=58*s+30*s;
-    var colW=(inner-70*s)/2;
-    ctx.font=font(400,36*s);
+    var colW=(inner-56*s)/2;
+    ctx.font=font(500,43*s);
     function colH(arr){
       var t=0;
-      arr.forEach(function(b){ t+=Math.max(52*s,wrap(ctx,b.label,colW-76*s).length*47*s)+24*s; });
+      arr.forEach(function(b){ t+=Math.max(84*s,wrap(ctx,b.label,colW-118*s).length*54*s+34*s)+16*s; });
       return t;
     }
     h+=Math.max(colH(ben.left),colH(ben.right));
@@ -1522,19 +1523,23 @@ function drawPosterCanvas(job){
   var ben=jobBenefits(job);
   if(ben.all.length){
     y=drawSectionBadge(ctx,pad,y,"BENEFÍCIOS",s,true,W)+34*s;
-    var colW=(inner-70*s)/2;
+    var colW=(inner-56*s)/2;
     function drawCol(arr,x){
       var cy=y;
       arr.forEach(function(b){
-        drawIcon(ctx,b.icon,x,cy+2*s,54*s,brandDark(),1.8);
-        ctx.font=font(400,36*s); ctx.fillStyle=INK;
-        var wl=wrap(ctx,b.label,colW-76*s);
-        wl.forEach(function(part,i){ ctx.fillText(part,x+76*s,cy+40*s+i*47*s); });
-        cy+=Math.max(52*s,wl.length*47*s)+24*s;
+        ctx.font=font(500,43*s);
+        var wl=wrap(ctx,b.label,colW-118*s);
+        var bh=Math.max(84*s,wl.length*54*s+34*s);
+        ctx.fillStyle="#ffffff"; roundRect(ctx,x,cy,colW,bh,22*s); ctx.fill();
+        drawIcon(ctx,b.icon,x+24*s,cy+(bh-50*s)/2,50*s,brandDark(),1.8);
+        ctx.fillStyle=INK;
+        var ty=cy+bh/2-(wl.length-1)*27*s+15*s;
+        wl.forEach(function(part,i){ ctx.fillText(part,x+94*s,ty+i*54*s); });
+        cy+=bh+16*s;
       });
       return cy;
     }
-    y=Math.max(drawCol(ben.left,pad),drawCol(ben.right,pad+colW+70*s));
+    y=Math.max(drawCol(ben.left,pad),drawCol(ben.right,pad+colW+56*s));
   }
   drawFooter(ctx,W,H,s,job.pcd);
   return canvas;
@@ -1562,16 +1567,16 @@ function drawInfoCanvas(){
   for(var i=0;i<list.length;i+=2) rows.push(list.slice(i,i+2));
   var rowH=rows.map(function(r){ return Math.max.apply(null,r.map(cardHeight)); });
   var bens=unionBenefits(list);
-  var benColW=(inner-88)/3, benRowH=[];
-  for(var bi=0;bi<bens.length;bi+=3){
+  var benColW=(inner-88-28)/2, benRowH=[];
+  for(var bi=0;bi<bens.length;bi+=2){
     var maxLines=1;
-    measure.font=font(500,32);
-    bens.slice(bi,bi+3).forEach(function(b){
-      maxLines=Math.max(maxLines,wrap(measure,b.label,benColW-78).length);
+    measure.font=font(600,40);
+    bens.slice(bi,bi+2).forEach(function(b){
+      maxLines=Math.max(maxLines,wrap(measure,b.label,benColW-112).length);
     });
-    benRowH.push(Math.max(86,maxLines*40+46));
+    benRowH.push(Math.max(92,maxLines*50+44)+18);
   }
-  var benH=bens.length?96+benRowH.reduce(function(a,b){return a+b;},0)+30:0;
+  var benH=bens.length?104+benRowH.reduce(function(a,b){return a+b;},0)+26:0;
   var gridH=rowH.reduce(function(a,b){return a+b;},0)+gap*Math.max(0,rows.length-1);
   var H=Math.max(2268,86+92+70+96+64+gridH+44+benH+60+footerReserve(1));
   var canvas=document.createElement("canvas");
@@ -1627,17 +1632,19 @@ function drawInfoCanvas(){
   y+=6;
   if(bens.length){
     ctx.fillStyle=brandDeep(); roundRect(ctx,pad,y,inner,benH,30); ctx.fill();
-    ctx.font=font(800,40); ctx.fillStyle="#ffffff";
-    ctx.fillText("BENEFÍCIOS",pad+44,y+66);
-    var bw=benColW, rowY=y+96;
+    ctx.font=font(800,44); ctx.fillStyle="#ffffff";
+    ctx.fillText("BENEFÍCIOS",pad+44,y+70);
+    var bw=benColW, rowY=y+104;
     bens.forEach(function(b,i){
-      if(i>0 && i%3===0) rowY+=benRowH[Math.floor(i/3)-1];
-      var bx=pad+44+(i%3)*bw, by=rowY;
-      drawIcon(ctx,b.icon,bx,by,52,brand(),1.8);
-      ctx.font=font(500,32); ctx.fillStyle="#ffffff";
-      wrap(ctx,b.label,bw-78).forEach(function(l,li){
-        ctx.fillText(l,bx+70,by+36+li*40);
-      });
+      if(i>0 && i%2===0) rowY+=benRowH[Math.floor(i/2)-1];
+      var bx=pad+44+(i%2)*(bw+28), by=rowY;
+      var bh=benRowH[Math.floor(i/2)]-18;
+      ctx.fillStyle="rgba(255,255,255,.09)"; roundRect(ctx,bx,by,bw,bh,22); ctx.fill();
+      drawIcon(ctx,b.icon,bx+24,by+(bh-50)/2,50,tint(brand(),0.45),1.8);
+      ctx.font=font(600,40); ctx.fillStyle="#ffffff";
+      var wl=wrap(ctx,b.label,bw-112);
+      var ty=by+bh/2-(wl.length-1)*25+14;
+      wl.forEach(function(l,li){ ctx.fillText(l,bx+94,ty+li*50); });
     });
     y+=benH;
   }
