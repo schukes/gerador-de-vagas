@@ -6,7 +6,7 @@ prontas para divulgar — sem instalar nada e sem servidor.
 
 ## Como usar
 
-1. Abra a página do projeto (GitHub Pages) ou o arquivo `index.html`.
+1. Abra a página do projeto (https://schukes.github.io/gerador-de-vagas/) ou o arquivo `index.html`.
 2. Na primeira abertura, informe o nome da sua empresa (ou carregue o exemplo).
 3. Em **Minha empresa**, cadastre slogan, cidade, endereço, WhatsApp, e-mail,
    site, **logo** e a **cor principal** da empresa.
